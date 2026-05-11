@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>果果的函数小花园 v5</title>
+<style>
+:root{
+  --bg:#eef8f4; --card:#ffffffd9; --ink:#2f3a36; --muted:#6f8179;
+  --green:#93bf83; --green2:#dff2d8; --blue:#a8c7d2; --pink:#ffd9df;
+  --line:#2b312f; --grid:#d9e9e2; --danger:#e97383; --warn:#f4b65d;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#e9f7f1 0%,#f8fbfa 45%,#edf6f2 100%);}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding:14px 14px 28px;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:999px;background:#d7f0cf;filter:blur(2px);opacity:.55;z-index:-1}.b1{width:160px;height:160px;left:-70px;top:130px}.b2{width:220px;height:220px;right:-120px;top:330px;background:#dceef5}.b3{width:120px;height:120px;right:10px;bottom:80px;background:#fde3e8}
+.header{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{width:42px;height:42px;border:0;border-radius:16px;background:#ffffffaa;font-size:24px;color:#5b6963;box-shadow:0 8px 22px #b7cec340}
+.title{flex:1;background:#ffffffaa;border:1px solid #e9f1ee;border-radius:18px;padding:10px 14px;box-shadow:0 8px 22px #b7cec330}.title b{display:block;font-size:16px}.title span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.hero{margin-top:8px;border-radius:28px;background:linear-gradient(180deg,#fff,#f9fffb);padding:18px 16px 28px;border:1px solid #ecf3ef;box-shadow:0 18px 36px #93b5a63a;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:repeating-radial-gradient(circle at 22px -4px,#cce5c5 0 25px,transparent 26px 44px);opacity:.65}
+.catwrap{height:150px;position:relative;margin-top:8px}.cat{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:285px;height:115px;animation:breath 2.8s ease-in-out infinite}
+.ear{position:absolute;top:16px;width:54px;height:46px;background:#fff;border:9px solid var(--line);border-bottom:0;border-radius:45px 45px 8px 8px}.ear.l{left:34px;transform:rotate(-12deg)}.ear.r{right:34px;background:#d9dfdc;transform:rotate(12deg)}
+.body{position:absolute;left:18px;right:18px;top:38px;height:70px;background:#fff;border:10px solid var(--line);border-top-width:9px;border-radius:60px 60px 38px 38px}.patch{position:absolute;right:40px;top:0;width:92px;height:76px;background:#d8ddda;border-radius:0 52px 36px 46px}
+.eye{position:absolute;top:71px;width:48px;height:18px;background:#3c4240;border-radius:60px}.eye.l{left:72px}.eye.r{right:72px}.cheek{position:absolute;top:90px;width:38px;height:22px;background:#ffd8de;border-radius:50%;opacity:.8}.cheek.l{left:50px}.cheek.r{right:50px}.mouth{position:absolute;left:50%;top:88px;transform:translateX(-50%);font-weight:900;font-size:22px}.feet{position:absolute;left:120px;top:100px;width:48px;height:26px;background:#fff;border:9px solid var(--line);border-top:0;border-radius:0 0 20px 20px}
+.sprout{position:absolute;left:137px;top:0;width:40px;height:52px}.sprout:before,.sprout:after{content:"";position:absolute;background:#9bc58d;border-radius:999px}.sprout:before{width:15px;height:45px;left:14px;top:9px}.sprout:after{width:52px;height:30px;left:-3px;top:0;box-shadow:22px 10px 0 #9bc58d;clip-path:ellipse(42% 50% at 50% 50%)}
+.clover{position:absolute;right:25px;bottom:20px;width:72px;height:72px;transform:rotate(-25deg);animation:sway 2.4s ease-in-out infinite}.clover i{position:absolute;width:34px;height:34px;background:#a7d79f;border:7px solid #477d4d;border-radius:50% 50% 4px 50%;opacity:.9}.clover i:nth-child(1){left:18px;top:0}.clover i:nth-child(2){right:0;top:18px;transform:rotate(90deg)}.clover i:nth-child(3){left:18px;bottom:0;transform:rotate(180deg)}.clover i:nth-child(4){left:0;top:18px;transform:rotate(270deg)}.clover:after{content:"";position:absolute;width:70px;height:9px;background:#477d4d;border-radius:99px;left:-48px;top:56px;transform:rotate(-32deg)}
+.float{position:absolute;color:#9fc7bc;font-weight:900;opacity:.7;z-index:4}.f1{left:18px;top:54px;font-size:28px}.f2{right:35px;top:50px;font-size:24px}.f3{left:50%;transform:translateX(-50%);bottom:8px;font-size:20px;color:#f0b9c2;background:#ffffffb8;border:1px solid #ffe1e7;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.notice{margin-top:10px;background:#f6fbf8;border:1px dashed #c6decf;border-radius:18px;padding:10px 12px;font-size:13px;line-height:1.55;color:#50645b}
+.panel{margin-top:14px;border-radius:26px;background:var(--card);border:1px solid #edf3f0;box-shadow:0 14px 30px #a9bfb333;padding:14px;backdrop-filter:blur(12px)}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.tab{height:38px;border:1px solid #dfe9e4;background:#fff;border-radius:15px;color:#607168;font-weight:800}.tab.on{background:#dff1d9;border-color:#afd39f;color:#35523c}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{background:#fff;border:1px solid #e6eeea;border-radius:18px;padding:10px;position:relative}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input{width:100%;border:0;outline:0;font-size:18px;font-weight:900;color:var(--ink);background:transparent}.field small{display:block;font-size:11px;color:#8da099;margin-top:3px;line-height:1.35}
+.field.active{border-color:#9bc58d;box-shadow:0 0 0 3px #dff1d9}.full{grid-column:1/-1}
+.modebox{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:2px}
+.mode{border:1px solid #dfe9e4;background:#fff;border-radius:15px;padding:9px 8px;font-size:12px;font-weight:900;color:#61736b}
+.mode.on{background:#fff4d9;border-color:#edc978;color:#71501f}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.btn{height:44px;border:0;border-radius:17px;font-weight:900;font-size:15px}.primary{background:#8fbd81;color:#fff;box-shadow:0 10px 20px #8fbd8150}.ghost{background:#eef5f1;color:#557065}
+.status{margin-top:10px;border-radius:16px;padding:9px 10px;background:#fff7ed;border:1px solid #f7d8aa;color:#704d1d;font-size:13px;line-height:1.5;display:none}
+.status.ok{display:block;background:#f4fbf2;border-color:#cde5c5;color:#3f6142}.status.bad{display:block;background:#fff0f2;border-color:#ffd0d8;color:#8a3947}
+.chartcard{margin-top:14px;background:#fff;border:1px solid #e9f0ed;border-radius:26px;padding:12px;box-shadow:0 14px 30px #a7bdb02d;position:relative}.charttop{display:flex;justify-content:space-between;align-items:center;margin:0 3px 8px;gap:10px}.formula{font-weight:900;font-size:15px}.hint{font-size:12px;color:var(--muted);text-align:right}canvas{width:100%;height:330px;border-radius:18px;background:#fbfefd;border:1px solid #eef4f1}
+.explain{margin-top:10px;background:#f6fbf8;border:1px dashed #c8ddcf;border-radius:18px;padding:10px 12px;font-size:13px;line-height:1.65;color:#4f6259}
+.steps{margin-top:10px;display:grid;gap:7px}.step{background:#fff;border:1px solid #e5eee9;border-radius:15px;padding:8px 10px;font-size:12px;color:#5d7068;line-height:1.45}.step b{color:#34433d}
+.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pill{font-size:12px;background:#fff;border:1px solid #e5eee9;border-radius:999px;padding:6px 9px;color:#61736b}.footer{text-align:center;color:#8ba098;font-size:12px;margin-top:12px}.heart{position:absolute;font-size:18px;animation:rise 1.3s ease-out forwards;pointer-events:none}
+@keyframes breath{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-53%) scale(1.015)}}@keyframes sway{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(-15deg)}}@keyframes rise{0%{opacity:1;transform:translateY(0) scale(.8)}100%{opacity:0;transform:translateY(-70px) scale(1.4)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="header">
+    <button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})">‹</button>
+    <div class="title"><b>果果的函数小花园</b><span>给果果慢慢看图，函数其实没有那么吓人</span></div>
+  </div>
+
+  <section class="hero" id="hero">
+    <span class="float f1">+</span><span class="float f2">♡</span><span class="float f3">I miss you</span>
+    <div class="catwrap">
+      <div class="cat">
+        <div class="ear l"></div><div class="ear r"></div><div class="body"><div class="patch"></div></div>
+        <div class="eye l"></div><div class="eye r"></div><div class="cheek l"></div><div class="cheek r"></div><div class="mouth">ᴗ</div><div class="feet"></div><div class="sprout"></div>
+        <div class="clover"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="notice">果果别急，先看黄点怎么动，再看整条线怎么变。函数就是“给一个 x，找到对应的 y”，一步一步来就可以。</div>
+  </section>
+
+  <section class="panel">
+    <div class="tabs">
+      <button class="tab on" data-type="linear">一次函数</button>
+      <button class="tab" data-type="direct">正比例</button>
+      <button class="tab" data-type="inverse">反比例</button>
+    </div>
+
+    <div class="form" id="form">
+      <div class="modebox">
+        <button class="mode on" id="modePoint">看点模式：先看一个点</button>
+        <button class="mode" id="modeFit">小魔法：让图像经过这个点</button>
+      </div>
+
+      <div class="field" id="kField"><label id="aLabel">k：线的倾斜程度</label><input id="k" inputmode="decimal" type="number" value="1" step="0.1"><small id="kTip">k 像小方向盘，决定线是往上走还是往下走。</small></div>
+      <div class="field" id="bBox"><label>b：起点高度</label><input id="b" inputmode="decimal" type="number" value="2" step="0.1"><small>b 可以先理解成：直线从 y 轴哪里出发。</small></div>
+      <div class="field" id="xField"><label>给一个 x</label><input id="x" inputmode="decimal" type="number" value="2" step="0.1"><small id="xTip">改 x，它会帮你算出对应的 y。</small></div>
+      <div class="field" id="yField"><label>看到的 y</label><input id="y" inputmode="decimal" type="number" value="4" step="0.1"><small id="yTip">改 y，它会帮你反推对应的 x。</small></div>
+      <div class="field full"><label>画布大小：从 -n 到 n</label><input id="range" inputmode="numeric" type="number" value="10" min="4" max="50" step="1"><small>看不到黄点时，把这里调大一点，比如 20。</small></div>
+    </div>
+
+    <div class="btns">
+      <button class="btn primary" id="draw">重新看看 🍀</button>
+      <button class="btn ghost" id="reset">换个小例子</button>
+    </div>
+    <div class="status ok" id="status">算好啦，当前这个点在图像上。</div>
+  </section>
+
+  <section class="chartcard">
+    <div class="charttop"><div class="formula" id="formula">y = x + 2</div><div class="hint" id="pointHint">当前小黄当前小黄点：(2, 4)</div></div>
+    <canvas id="chart" width="900" height="720"></canvas>
+
+    <div class="explain" id="explain"></div>
+    <div class="steps" id="steps"></div>
+
+    <div class="mini">
+      <span class="pill">横着看 x</span>
+      <span class="pill">竖着看 y</span>
+      <span class="pill">黄点就是当前答案</span>
+      <span class="pill">线怎么变主要看 k 和 b</span>
+    </div>
+  </section>
+
+  <div class="footer">v5 已修复：例子可无限切换；给一个 x/y 可选择是否让图像跟着变。</div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const tabs = [...document.querySelectorAll('.tab')];
+const c = $('#chart'), ctx = c.getContext('2d');
+
+let type = 'linear';
+let lastEdited = 'x';
+let fitMode = false; // false: x/y只改变点；true: x/y反向改变函数，让图像跟着变
+let lock = false;
+let exampleIndex = { linear:0, direct:0, inverse:0 };
+
+const examples = {
+  linear: [
+    {k:1, b:2, x:2},
+    {k:2, b:-1, x:3},
+    {k:-1, b:4, x:1},
+    {k:0.5, b:1, x:4},
+    {k:-2, b:0, x:-2}
+  ],
+  direct: [
+    {k:2, b:0, x:3},
+    {k:1, b:0, x:5},
+    {k:-1, b:0, x:4},
+    {k:0.5, b:0, x:6},
+    {k:-2, b:0, x:-3}
+  ],
+  inverse: [
+    {k:6, b:0, x:2},
+    {k:8, b:0, x:4},
+    {k:-6, b:0, x:2},
+    {k:12, b:0, x:3},
+    {k:-10, b:0, x:-2}
+  ]
+};
+
+function toNumber(id, fallback){
+  const n = parseFloat($(id).value);
+  return Number.isFinite(n) ? n : fallback;
+}
+function put(id, n){
+  if(!Number.isFinite(n)){ $(id).value = ''; return; }
+  const fixed = Math.abs(n) < 1e-10 ? 0 : Number(n.toFixed(4));
+  $(id).value = String(fixed);
+}
+function nice(n){
+  if(!Number.isFinite(n)) return '不存在';
+  const v = Math.abs(n) < 1e-10 ? 0 : Number(n.toFixed(3));
+  return String(v);
+}
+function setStatus(text, mode='ok'){
+  const el = $('#status');
+  el.textContent = text;
+  el.className = 'status ' + mode;
+}
+function yFromX(x,k,b){
+  if(type === 'linear') return k*x + b;
+  if(type === 'direct') return k*x;
+  return x === 0 ? NaN : k/x;
+}
+function xFromY(y,k,b){
+  if(type === 'linear') return k === 0 ? NaN : (y-b)/k;
+  if(type === 'direct') return k === 0 ? NaN : y/k;
+  return y === 0 ? NaN : k/y;
+}
+
+function applyModeUI(){
+  $('#modePoint').classList.toggle('on', !fitMode);
+  $('#modeFit').classList.toggle('on', fitMode);
+  $('#xTip').textContent = fitMode ? '你改这个点，图像会尽量温柔地跟过去。' : '改 x，它会帮你算出对应的 y。';
+  $('#yTip').textContent = fitMode ? '为了经过这个点，系统会帮你调整函数。' : '改 y，它会帮你反推对应的 x。';
+  recalc(lastEdited);
+}
+$('#modePoint').onclick = ()=>{ fitMode=false; applyModeUI(); };
+$('#modeFit').onclick = ()=>{ fitMode=true; applyModeUI(); };
+
+function fitFunctionByPoint(changed){
+  let k = toNumber('#k', 1);
+  let b = toNumber('#b', 0);
+  let x = toNumber('#x', 0);
+  let y = toNumber('#y', 0);
+
+  if(type === 'linear'){
+    // 保持 k 不变，用当前点自动算 b：b = y - kx
+    b = y - k*x;
+    put('#b', b);
+    setStatus(`小魔法开启：先保持 k=${nice(k)}，我帮你把 b 调成 ${nice(b)}，这样直线就会经过 (${nice(x)}, ${nice(y)})。`, 'ok');
+  }else if(type === 'direct'){
+    if(x === 0){
+      setStatus('正比例一定经过原点。这里先把 x 改成不是 0 的数，我才能帮你配出 k。', 'bad');
+    }else{
+      k = y / x;
+      put('#k', k);
+      setStatus(`小魔法开启：我帮你把 k 调成 ${nice(k)}，这样直线就会经过 (${nice(x)}, ${nice(y)})。`, 'ok');
+    }
+  }else{
+    if(x === 0 || y === 0){
+      setStatus('反比例里 x 和 y 都不要填 0。换成 1、2、3 这类数会更好看。', 'bad');
+    }else{
+      k = x * y;
+      put('#k', k);
+      setStatus(`自动配函数：已把 a 改成 ${nice(k)}，这样曲线就会经过 (${nice(x)}, ${nice(y)})。`, 'ok');
+    }
+  }
+}
+
+function recalc(changed){
+  if(lock) return;
+  lock = true;
+  lastEdited = changed || lastEdited;
+
+  let k = toNumber('#k', 1);
+  let b = toNumber('#b', 0);
+  let x = toNumber('#x', 0);
+  let y = toNumber('#y', 0);
+
+  if(type !== 'linear'){ b = 0; put('#b', 0); }
+
+  if(fitMode && (changed === 'x' || changed === 'y')){
+    // 修复点2：用户自己给一个 x 和 y 时，允许反过来改变函数图像。
+    fitFunctionByPoint(changed);
+  }else{
+    // 普通数学模式：函数由 k、b 决定；x/y只是找点。
+    if(changed === 'y'){
+      const nx = xFromY(y,k,b);
+      if(Number.isFinite(nx)){
+        put('#x', nx);
+        setStatus('你改了 y，我已经帮你找到对应的 x。', 'ok');
+      }else{
+        setStatus(type === 'inverse' ? '这里先别填 y=0。反比例里，0 不能放在除法下面。' : '现在 k=0，很多 x 会得到同一个 y，所以暂时反推不了。', 'bad');
+      }
+    }else{
+      const ny = yFromX(x,k,b);
+      if(Number.isFinite(ny)){
+        put('#y', ny);
+        setStatus(changed === 'x' ? '你改了 x，我已经帮你算出对应的 y。' : '函数变了，我已经按当前 x 重新算好 y。', 'ok');
+      }else{
+        setStatus('这里先别填 x=0。反比例里，x 在除法下面，不能是 0。', 'bad');
+      }
+    }
+  }
+
+  lock = false;
+  draw();
+}
+
+function setType(t){
+  type = t;
+  tabs.forEach(x=>x.classList.toggle('on', x.dataset.type === t));
+  $('#bBox').style.display = t === 'linear' ? 'block' : 'none';
+  $('#aLabel').textContent = t === 'inverse' ? 'a：反比例的小机关' : 'k：线的倾斜程度';
+  $('#kTip').textContent = t === 'inverse' ? 'a 决定两条弯弯的线出现在哪里。' : 'k 像小方向盘，决定线是往上走还是往下走。';
+  if(type === 'inverse' && toNumber('#x',0) === 0) put('#x', 2);
+  if(type !== 'linear') put('#b', 0);
+  recalc('type');
+}
+tabs.forEach(t=>t.onclick=()=>setType(t.dataset.type));
+
+function mapX(x,R,W,p){ return p + (x+R)/(2*R)*(W-2*p); }
+function mapY(y,R,H,p){ return H-p - (y+R)/(2*R)*(H-2*p); }
+
+function grid(R){
+  const W=c.width,H=c.height,p=58;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#fbfefd'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#d8e6e0'; ctx.lineWidth=1;
+  ctx.font='22px -apple-system,BlinkMacSystemFont,Arial';
+  ctx.fillStyle='#8ba098';
+  const step = Math.max(1, Math.ceil(R/5));
+  for(let i=-R;i<=R;i++){
+    const x=mapX(i,R,W,p), y=mapY(i,R,H,p);
+    ctx.beginPath(); ctx.moveTo(x,p); ctx.lineTo(x,H-p); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p,y); ctx.lineTo(W-p,y); ctx.stroke();
+    if(i!==0 && i%step===0){
+      ctx.fillText(i,x-8,H-p+28);
+      ctx.fillText(i,p-38,y+8);
+    }
+  }
+  ctx.strokeStyle='#55635d'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(p,mapY(0,R,H,p)); ctx.lineTo(W-p,mapY(0,R,H,p)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(mapX(0,R,W,p),p); ctx.lineTo(mapX(0,R,W,p),H-p); ctx.stroke();
+  ctx.fillStyle='#3a4540';
+  ctx.fillText('x',W-p+18,mapY(0,R,H,p)+8);
+  ctx.fillText('y',mapX(0,R,W,p)-8,p-18);
+  return {W,H,p};
+}
+
+function drawCurve(k,b,R,W,H,p){
+  ctx.strokeStyle = type === 'inverse' ? '#7aa7b5' : '#82b673';
+  ctx.lineWidth = 7; ctx.lineCap='round'; ctx.lineJoin='round';
+
+  if(type === 'inverse'){
+    [-1,1].forEach(side=>{
+      ctx.beginPath();
+      let started=false;
+      for(let i=1;i<=520;i++){
+        const x = side*(0.08+(R-0.08)*i/520);
+        const y = yFromX(x,k,b);
+        if(!Number.isFinite(y) || Math.abs(y)>R){ started=false; continue; }
+        const px=mapX(x,R,W,p), py=mapY(y,R,H,p);
+        if(!started){ ctx.moveTo(px,py); started=true; } else ctx.lineTo(px,py);
+      }
+      ctx.stroke();
+    });
+  }else{
+    ctx.beginPath();
+    let started=false;
+    for(let i=0;i<=620;i++){
+      const x=-R+2*R*i/620, y=yFromX(x,k,b);
+      if(!Number.isFinite(y) || Math.abs(y)>R*1.5){ started=false; continue; }
+      const px=mapX(x,R,W,p), py=mapY(y,R,H,p);
+      if(!started){ ctx.moveTo(px,py); started=true; } else ctx.lineTo(px,py);
+    }
+    ctx.stroke();
+  }
+}
+
+function dot(x,y,R,W,H,p){
+  const px=mapX(x,R,W,p), py=mapY(y,R,H,p);
+  ctx.fillStyle='#ffcf76'; ctx.strokeStyle='#3a4540'; ctx.lineWidth=4;
+  ctx.beginPath(); ctx.arc(px,py,13,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#3a4540'; ctx.font='bold 22px -apple-system,BlinkMacSystemFont,Arial';
+  ctx.fillText(`(${nice(x)}, ${nice(y)})`, px+16, py-16);
+  ctx.strokeStyle='#f0c160'; ctx.lineWidth=2; ctx.setLineDash([8,8]);
+  ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px,mapY(0,R,H,p)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(mapX(0,R,W,p),py); ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function updateText(k,b,x,y,R){
+  let fm='', ex='', steps='';
+  const modeText = fitMode ? '现在是“小魔法”模式：你选一个点，图像会努力经过它。' : '现在是“看点”模式：先看一个点怎么落在图像上。';
+
+  if(type === 'linear'){
+    fm = `y = ${nice(k)}x ${b>=0?'+':'-'} ${nice(Math.abs(b))}`;
+    ex = `这是一次函数，它的样子是一条直线。k 管它斜不斜，b 管它从哪里开始。${modeText}`;
+    steps = `<div class="step"><b>小步骤：</b>现在看的点是 (${nice(x)}, ${nice(y)})。</div>
+             <div class="step"><b>怎么看：</b>黄点会跟着 x/y 移动；打开“小魔法”后，整条线也会跟着调整。</div>`;
+  }
+  if(type === 'direct'){
+    fm = `y = ${nice(k)}x`;
+    ex = `这是正比例函数，可以把它当成最乖的一次函数，因为它一定经过原点 (0,0)。${modeText}`;
+    steps = `<div class="step"><b>记一句：</b>正比例没有 b，公式就是 y = kx。</div>
+             <div class="step"><b>怎么看：</b>打开“小魔法”后，k 会根据 y ÷ x 自动改变。</div>`;
+  }
+  if(type === 'inverse'){
+    fm = `y = ${nice(k)} ÷ x`;
+    ex = `这是反比例函数。它不是直线，而是两条弯弯的线；这里 x 和 y 都不要填 0。${modeText}`;
+    steps = `<div class="step"><b>记一句：</b>反比例里，a 可以用 x × y 算出来。</div>
+             <div class="step"><b>小提醒：</b>反比例图像会靠近坐标轴，但不会真的碰到它们。</div>`;
+  }
+
+  $('#formula').textContent = fm;
+  $('#pointHint').textContent = `当前小黄点：(${nice(x)}, ${nice(y)})`;
+  $('#explain').textContent = ex;
+  $('#steps').innerHTML = steps;
+
+  if(Math.abs(x)>R || Math.abs(y)>R){
+    setStatus(`当前点 (${nice(x)}, ${nice(y)}) 跑到画布外面啦。把“画布大小”调大一点就能看见。`, 'bad');
+  }
+}
+
+function draw(){
+  let k = toNumber('#k',1), b = toNumber('#b',0);
+  if(type !== 'linear') b = 0;
+  let x = toNumber('#x',0), y = toNumber('#y',0);
+  let R = Math.round(Math.max(4, Math.min(50, Math.abs(toNumber('#range',10)))));
+  put('#range', R);
+  const {W,H,p}=grid(R);
+  drawCurve(k,b,R,W,H,p);
+  if(Number.isFinite(x) && Number.isFinite(y) && Math.abs(x)<=R && Math.abs(y)<=R){
+    dot(x,y,R,W,H,p);
+  }
+  updateText(k,b,x,y,R);
+}
+
+function sparkle(){
+  const h=$('#hero');
+  for(let i=0;i<5;i++){
+    const s=document.createElement('span');
+    s.className='heart';
+    s.textContent=i%2?'♡':'🍀';
+    s.style.left=(50+Math.random()*350)+'px';
+    s.style.top=(75+Math.random()*80)+'px';
+    h.appendChild(s);
+    setTimeout(()=>s.remove(),1400);
+  }
+}
+
+['k','b','x','y','range'].forEach(id=>{
+  const el = $('#'+id);
+  el.addEventListener('focus', ()=>{
+    document.querySelectorAll('.field').forEach(f=>f.classList.remove('active'));
+    el.closest('.field').classList.add('active');
+  });
+  el.addEventListener('input', ()=>{
+    if(id === 'range') draw();
+    else recalc(id);
+  });
+});
+
+$('#draw').onclick = ()=>{ recalc(lastEdited); sparkle(); };
+
+$('#reset').onclick = ()=>{
+  // 修复点1：每点一次都换下一个例子，不再只能用一次。
+  const list = examples[type];
+  const index = exampleIndex[type] % list.length;
+  const e = list[index];
+  exampleIndex[type] = (exampleIndex[type] + 1) % list.length;
+
+  put('#k', e.k);
+  put('#b', e.b);
+  put('#x', e.x);
+  const y = type === 'inverse' ? e.k / e.x : (type === 'direct' ? e.k * e.x : e.k * e.x + e.b);
+  put('#y', y);
+  setStatus(`已经换到第 ${index + 1} 个小例子。可以一直点，慢慢试。`, 'ok');
+  draw();
+  sparkle();
+};
+
+setType('linear');
+
+// 自检：三种类型、两种模式、连续点例子，都不能报错
+(function selfCheck(){
+  const oldType = type, oldFit = fitMode;
+  ['linear','direct','inverse'].forEach(t=>{
+    type=t;
+    fitMode=false;
+    for(let i=0;i<2;i++){
+      const e=examples[t][i];
+      put('#k', e.k); put('#b', e.b); put('#x', e.x); recalc('x');
+    }
+    fitMode=true;
+    put('#x',2); put('#y',4); recalc('y');
+  });
+  fitMode=oldFit;
+  setType(oldType);
+  applyModeUI();
+})();
+</script>
+</body>
+</html>
